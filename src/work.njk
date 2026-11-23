@@ -1,0 +1,36 @@
+---
+pagination:
+  data: works
+  size: 1
+  alias: work
+permalink: "{{ work.slug }}/index.html"
+layout: layout.njk
+eleventyComputed:
+  title: "{{ work.title }}"
+---
+{% from "components.njk" import statusBadge, counts, episodeRows %}
+<p class="crumb"><a href="/">作品一覧</a></p>
+<section class="feature{% if not work.cover %} feature-no-cover{% endif %}">
+  {% if work.cover %}<img src="{{ work.cover.url }}" alt="{{ work.cover.alt }}">{% endif %}
+  <div class="feature-copy">
+    {{ statusBadge(work) }}
+    <h1>{{ work.title }}</h1>
+    {% if work.description %}<div class="work-description">{{ work.description | safe }}</div>{% endif %}
+    {{ counts(work) }}
+  </div>
+</section>
+{% if work.latestSeason %}
+<section class="contents">
+  <h2>シーズン{{ work.latestSeason.number }}</h2>
+  {{ episodeRows(work.latestSeason) }}
+  {% if work.olderSeasons.length %}
+  <details>
+    <summary>旧シーズン</summary>
+    {% for season in work.olderSeasons %}
+    <h3>シーズン{{ season.number }}</h3>
+    {{ episodeRows(season) }}
+    {% endfor %}
+  </details>
+  {% endif %}
+</section>
+{% endif %}

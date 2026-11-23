@@ -1,0 +1,21 @@
+{% macro statusBadge(work) %}
+<span class="tag" data-status="{{ work.status }}">{{ work.statusLabel }}</span>
+{% endmacro %}
+
+{% macro counts(work) %}
+<p class="meta">公開{{ work.episodeCount }}話 · {{ work.seasons | length }}シーズン</p>
+{% endmacro %}
+
+{% macro episodeRows(season) %}
+{% for episode in season.episodes %}
+<div class="row"><span>第{{ episode.number }}話</span><a href="{{ episode.url }}">{{ episode.title }}</a></div>
+{% endfor %}
+{% endmacro %}
+
+{% macro episodeNav(episode, label) %}
+<nav class="episode-nav" aria-label="本文{{ label }}の各話ナビゲーション">
+  {% if episode.previous %}<a href="{{ episode.previous }}">前の話</a>{% endif %}
+  <a href="{{ episode.workUrl }}">作品カタログ</a>
+  {% if episode.next %}<a href="{{ episode.next }}">次の話</a>{% endif %}
+</nav>
+{% endmacro %}

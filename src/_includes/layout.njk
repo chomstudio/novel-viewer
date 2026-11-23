@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} | ちょむ文庫</title>
+  <script src="/assets/reader.js"></script>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <header><div class="shell masthead"><a class="brand" href="/">ちょむ文庫</a></div></header>
+  <main class="shell{% if mainClass %} {{ mainClass }}{% endif %}">
+    {{ content | safe }}
+  </main>
+  <footer><div class="shell footer-inner"><span>ちょむ文庫</span><a href="/about.html"{% if page.url == '/about.html' %} aria-current="page"{% endif %}>このサイトについて</a></div></footer>
+</body>
+</html>

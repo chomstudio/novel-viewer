@@ -1,0 +1,30 @@
+---
+layout: layout.njk
+title: 作品一覧
+---
+{% from "components.njk" import statusBadge, counts %}
+<div class="section-heading"><h1>作品一覧</h1><p>全{{ works | length }}作品</p></div>
+{% if works.length %}
+<div class="catalog-grid">
+  {% for work in works %}
+  <article class="catalog-card">
+    {% if work.cover %}
+    <img class="catalog-cover" src="{{ work.cover.url }}" alt="{{ work.cover.alt }}">
+    {% else %}
+    <div class="catalog-cover catalog-cover-placeholder" role="img" aria-label="表紙未設定">
+      <span aria-hidden="true">ちょむ文庫</span>
+      <span aria-hidden="true">表紙準備中</span>
+    </div>
+    {% endif %}
+    <div class="catalog-copy">
+      {{ statusBadge(work) }}
+      <h2><a href="{{ work.url }}">{{ work.title }}</a></h2>
+      {% if work.description %}<div class="catalog-description">{{ work.description | safe }}</div>{% endif %}
+      {{ counts(work) }}
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<p>公開予定の作品はありません。</p>
+{% endif %}
