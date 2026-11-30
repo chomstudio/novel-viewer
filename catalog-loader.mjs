@@ -91,6 +91,9 @@ async function readWork(root, slug, copies) {
   if (Object.hasOwn(metadata, 'provisional') && typeof metadata.provisional !== 'boolean') {
     fail(detail, 'provisional は true または false を指定してください。');
   }
+  if (Object.hasOwn(metadata, 'order') && (!Number.isSafeInteger(metadata.order) || metadata.order < 1)) {
+    fail(detail, 'order は 1 以上の整数を指定してください。');
+  }
   const images = contents.find(entry => entry.name === 'images');
   if (images && !images.isDirectory()) fail(path.join(workFolder, 'images'), 'フォルダを指定してください。');
   const files = images ? await imageFiles(path.join(workFolder, 'images')) : new Set();
@@ -98,7 +101,7 @@ async function readWork(root, slug, copies) {
     detail, workFolder, slug, files, copies);
   const work = {
     slug, url: '/' + slug + '/', title: title + (metadata.provisional ? '（仮）' : ''),
-    status, statusLabel: statuses.get(status), cover, description: markdown.render(body), seasons: [], episodeCount: 0,
+    status, statusLabel: statuses.get(status), order: metadata.order ?? null, cover, description: markdown.render(body), seasons: [], episodeCount: 0,
   };
   for (const entry of contents) {
     if (entry.name === 'detail.md' || entry.name === 'images') continue;
@@ -148,6 +151,8 @@ export async function readCatalog(root) {
     }
     works.push(await readWork(root, entry.name, copies));
   }
+  // 作品一覧の並びは detail.md の order（小さい順）を優先し、未指定はフォルダ名順のまま後ろに置きます。
+  works.sort((a, b) => (a.order ?? Number.MAX_SAFE_INTEGER) - (b.order ?? Number.MAX_SAFE_INTEGER));
   const episodes = works.flatMap(work => work.seasons.flatMap(season => season.episodes));
   return { works, episodes, copies };
 }
