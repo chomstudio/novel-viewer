@@ -9,7 +9,7 @@ eleventyComputed:
   title: "{{ work.title }}"
 ---
 {% from "components.njk" import statusBadge, counts, episodeRows %}
-<p class="crumb"><a href="/">作品一覧</a></p>
+<p class="crumb"><a href="/"><i class="fa-solid fa-book-open" aria-hidden="true"></i>作品一覧</a></p>
 <section class="feature{% if not work.cover %} feature-no-cover{% endif %}">
   {% if work.cover %}<img src="{{ work.cover.url }}" alt="{{ work.cover.alt }}">{% endif %}
   <div class="feature-copy">
@@ -17,20 +17,28 @@ eleventyComputed:
     <h1>{{ work.title }}</h1>
     {% if work.description %}<div class="work-description">{{ work.description | safe }}</div>{% endif %}
     {{ counts(work) }}
+    {% if work.latestSeason %}<p class="card-more"><a href="#toc">目次から読む<i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a></p>{% endif %}
   </div>
 </section>
-{% if work.latestSeason %}
-<section class="contents">
-  <h2>シーズン{{ work.latestSeason.number }}</h2>
-  {{ episodeRows(work.latestSeason) }}
-  {% if work.olderSeasons.length %}
-  <details>
-    <summary>旧シーズン</summary>
-    {% for season in work.olderSeasons %}
-    <h3>シーズン{{ season.number }}</h3>
-    {{ episodeRows(season) }}
+{% if work.seasons.length %}
+<section class="contents" id="toc">
+  <h2><i class="fa-solid fa-list" aria-hidden="true"></i>目次</h2>
+  {% if work.seasons.length > 1 %}
+  <div class="season-tabs" data-season-tabs>
+    <div class="season-tablist" role="tablist" aria-label="シーズン">
+      {% for season in work.seasons %}
+      <button type="button" role="tab" id="season-tab-{{ season.number }}" aria-controls="season-panel-{{ season.number }}" aria-selected="{{ 'true' if loop.first else 'false' }}" data-season-tab="{{ season.number }}">シーズン{{ season.number }}{% if loop.first %}（最新）{% endif %}</button>
+      {% endfor %}
+    </div>
+    {% for season in work.seasons %}
+    <div class="season-panel" role="tabpanel" id="season-panel-{{ season.number }}" aria-labelledby="season-tab-{{ season.number }}" data-season-panel="{{ season.number }}">
+      {{ episodeRows(season) }}
+    </div>
     {% endfor %}
-  </details>
+  </div>
+  {% else %}
+  <h3>シーズン{{ work.seasons[0].number }}</h3>
+  {{ episodeRows(work.seasons[0]) }}
   {% endif %}
 </section>
 {% endif %}

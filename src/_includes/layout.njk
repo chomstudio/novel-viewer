@@ -5,13 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ title }} | ちょむ文庫</title>
   <script src="/assets/reader.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
-  <header><div class="shell masthead"><a class="brand" href="/">ちょむ文庫</a></div></header>
+  <header>
+    <div class="shell masthead">
+      <a class="brand" href="/">
+        <svg class="brand-logo" viewBox="0 0 48 56" width="30" height="35" role="img" aria-label="ちょむ文庫ロゴ" focusable="false">
+          <rect class="logo-cover" x="9" y="3" width="30" height="50" rx="2"></rect>
+          <line class="logo-spine" x1="15" y1="3" x2="15" y2="53"></line>
+          <text class="logo-chi" x="27" y="31" text-anchor="middle">ち</text>
+          <rect class="logo-obi" x="9" y="40" width="30" height="7"></rect>
+        </svg>
+        <span class="brand-name">ちょむ文庫</span>
+      </a>
+      <nav class="site-nav" aria-label="サイト">
+        <a href="/"><i class="fa-solid fa-book-open" aria-hidden="true"></i>作品一覧</a>
+        <a href="/about.html"{% if page.url == '/about.html' %} aria-current="page"{% endif %}><i class="fa-solid fa-circle-info" aria-hidden="true"></i>このサイトについて</a>
+        <div class="setting theme-toggle" role="group" aria-label="配色" data-setting="theme">
+          <div class="setting-buttons">
+            <button type="button" data-value="system" aria-pressed="false" title="端末設定"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i><span class="theme-toggle-label">端末</span></button>
+            <button type="button" data-value="light" aria-pressed="false" title="ライト"><i class="fa-solid fa-sun" aria-hidden="true"></i><span class="theme-toggle-label">ライト</span></button>
+            <button type="button" data-value="dark" aria-pressed="false" title="ダーク"><i class="fa-solid fa-moon" aria-hidden="true"></i><span class="theme-toggle-label">ダーク</span></button>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
   <main class="shell{% if mainClass %} {{ mainClass }}{% endif %}">
     {{ content | safe }}
   </main>
-  <footer><div class="shell footer-inner"><span>ちょむ文庫</span><a href="/about.html"{% if page.url == '/about.html' %} aria-current="page"{% endif %}>このサイトについて</a></div></footer>
+  <footer><div class="shell footer-inner"><span class="footer-brand"><i class="fa-solid fa-book-open" aria-hidden="true"></i>ちょむ文庫</span><a href="/about.html"{% if page.url == '/about.html' %} aria-current="page"{% endif %}>このサイトについて</a></div></footer>
 </body>
 </html>

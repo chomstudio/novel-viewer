@@ -11,7 +11,7 @@ eleventyComputed:
 ---
 {% from "components.njk" import episodeNav %}
 <div class="reader-top">
-  <p class="crumb"><a href="{{ episode.workUrl }}">{{ episode.workTitle }}</a></p>
+  <p class="crumb"><a href="{{ episode.workUrl }}"><i class="fa-solid fa-book-open" aria-hidden="true"></i>{{ episode.workTitle }}</a></p>
   {% include "reader-settings.njk" %}
 </div>
 {{ episodeNav(episode, "上部") }}
@@ -22,9 +22,17 @@ eleventyComputed:
   </div>
   <div class="prose">
     {% if episode.illustration %}
-    <figure><img src="{{ episode.illustration.url }}" alt="{{ episode.illustration.alt }}"></figure>
+    <figure class="episode-illustration"><img src="{{ episode.illustration.url }}" alt="{{ episode.illustration.alt }}">{% if episode.illustration.alt %}<figcaption>{{ episode.illustration.alt }}</figcaption>{% endif %}</figure>
     {% endif %}
     {{ episode.body | safe }}
   </div>
   {{ episodeNav(episode, "下部") }}
 </article>
+<div class="reader-dock" data-reader-dock hidden>
+  <div class="reader-dock-inner shell">
+    {% if episode.previous %}<a href="{{ episode.previous }}"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i>前の話</a>{% else %}<span></span>{% endif %}
+    <a href="{{ episode.workUrl }}"><i class="fa-solid fa-list" aria-hidden="true"></i>目次へ</a>
+    <span class="reader-dock-progress"><span class="progress-track"><span class="progress-bar" data-progress-bar></span></span><span data-progress-label>0%</span></span>
+    {% if episode.next %}<a href="{{ episode.next }}">次の話<i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>{% else %}<span></span>{% endif %}
+  </div>
+</div>
