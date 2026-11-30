@@ -17,7 +17,7 @@ header{border-bottom:3px double var(--line-strong);background:var(--paper)}
 .masthead{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-block:.45rem}
 .brand{display:flex;align-items:center;gap:.6rem;color:var(--ink);font:bold 1.4rem var(--serif);letter-spacing:.13em;text-decoration:none}
 .brand-text{display:flex;flex-direction:column;line-height:1.2}
-.brand-sub{font-size:.58rem;font-weight:400;letter-spacing:.42em;color:var(--muted);margin-top:.18rem}
+.brand-sub{font-size:.58rem;font-weight:400;letter-spacing:.42em;color:var(--accent);margin-top:.18rem}
 .brand-logo{flex:none}
 .logo-cover{fill:var(--panel);stroke:var(--ink);stroke-width:1.6}
 .logo-spine{stroke:var(--line-strong);stroke-width:1.2}
@@ -44,11 +44,12 @@ p{margin:0}
 .section-count{color:var(--muted);font-size:.85rem}
 .section-heading h2{font-size:1.45rem}
 .section-heading h2 .fa-solid{color:var(--accent);margin-right:.5rem;font-size:1.15rem}
-.tag{display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--tag-border,var(--line));padding:.18rem .6rem;font-size:.85rem;color:var(--tag-ink,var(--accent));background:var(--tag-bg,var(--panel-deep));border-radius:999px}
-.tag[data-status=preparing]{--tag-ink:light-dark(#414951,#d5dce2);--tag-bg:light-dark(#edf0f2,#333d45);--tag-border:light-dark(#a8b2ba,#727e89)}
-.tag[data-status=serializing]{--tag-ink:light-dark(#8a2f1d,#f0b09a);--tag-bg:light-dark(#f7e3da,#4a3226);--tag-border:light-dark(#d59a83,#9c6248)}
-.tag[data-status=irregular]{--tag-ink:light-dark(#71480c,#f5d492);--tag-bg:light-dark(#fff0cf,#4a3720);--tag-border:light-dark(#c8a365,#9f7c46)}
-.tag[data-status=completed]{--tag-ink:light-dark(#2e4d75,#d0e1fa);--tag-bg:light-dark(#e4edf9,#2a3d57);--tag-border:light-dark(#9cafc9,#718bac)}
+/* 状態バッジはハンコ風（太枠＋明朝太字＋地は透明）にします */
+.tag{display:inline-flex;align-items:center;border:2px solid var(--tag-border,var(--accent));padding:.1rem .55rem;font-size:.85rem;font-family:var(--serif);font-weight:700;letter-spacing:.12em;color:var(--tag-ink,var(--accent));background:transparent;border-radius:.25rem}
+.tag[data-status=preparing]{--tag-ink:light-dark(#414951,#d5dce2);--tag-border:light-dark(#7d8894,#727e89)}
+.tag[data-status=serializing]{--tag-ink:light-dark(#8a2f1d,#f0b09a);--tag-border:light-dark(#b3402a,#9c6248)}
+.tag[data-status=irregular]{--tag-ink:light-dark(#71480c,#f5d492);--tag-border:light-dark(#a87c2a,#9f7c46)}
+.tag[data-status=completed]{--tag-ink:light-dark(#b3402a,#e07f5f);--tag-border:light-dark(#b3402a,#e07f5f)}
 /* 作品カード */
 .catalog-grid{display:block}
 .catalog-card{display:grid;grid-template-columns:7.5rem minmax(0,1fr);align-items:start;gap:1.4rem;padding:1.5rem 0;border-bottom:1px solid var(--line)}
@@ -113,7 +114,7 @@ p{margin:0}
 .episode-heading h1{font-size:clamp(1.9rem,4.6vw,3.2rem);margin-top:.55rem}
 .prose{font:var(--body-size)/1.9 var(--serif);max-width:36em;margin:auto;overflow-wrap:anywhere}
 .prose p+p{margin-top:1.05em}
-.prose p{text-indent:1em}
+/* 字下げは原稿側の全角スペース（ちょうど1文字分）で行うため、CSSでは字下げを付けません */
 .prose h2,.prose h3{margin-block:1.4em .5em}
 .prose pre{overflow:auto}
 /* 挿絵。表紙比率に縛らず、本文の流れに置ける枠として扱います。 */

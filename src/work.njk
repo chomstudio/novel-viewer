@@ -23,11 +23,10 @@ eleventyComputed:
 {% if work.seasons.length %}
 <section class="contents" id="toc">
   <h2><i class="fa-solid fa-list" aria-hidden="true"></i>目次</h2>
-  {% if work.seasons.length > 1 %}
   <div class="season-tabs" data-season-tabs>
     <div class="season-tablist" role="tablist" aria-label="シーズン">
       {% for season in work.seasons %}
-      <button type="button" role="tab" id="season-tab-{{ season.number }}" aria-controls="season-panel-{{ season.number }}" aria-selected="{{ 'true' if loop.first else 'false' }}" data-season-tab="{{ season.number }}">シーズン{{ season.number }}{% if loop.first %}（最新）{% endif %}</button>
+      <button type="button" role="tab" id="season-tab-{{ season.number }}" aria-controls="season-panel-{{ season.number }}" aria-selected="{{ 'true' if loop.first else 'false' }}" data-season-tab="{{ season.number }}">シーズン{{ season.number }}{% if loop.first and work.seasons.length > 1 %}（最新）{% endif %}</button>
       {% endfor %}
     </div>
     {% for season in work.seasons %}
@@ -36,9 +35,5 @@ eleventyComputed:
     </div>
     {% endfor %}
   </div>
-  {% else %}
-  <h3>シーズン{{ work.seasons[0].number }}</h3>
-  {{ episodeRows(work.seasons[0]) }}
-  {% endif %}
 </section>
 {% endif %}

@@ -1,5 +1,5 @@
 {% macro statusBadge(work) %}
-<span class="tag" data-status="{{ work.status }}"><i class="fa-solid {% if work.status == 'completed' %}fa-circle-check{% elif work.status == 'serializing' %}fa-pen-nib{% elif work.status == 'irregular' %}fa-clock{% else %}fa-hourglass-half{% endif %}" aria-hidden="true"></i>{{ work.statusLabel }}</span>
+<span class="tag" data-status="{{ work.status }}">{{ work.statusLabel }}</span>
 {% endmacro %}
 
 {% macro counts(work) %}
