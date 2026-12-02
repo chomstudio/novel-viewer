@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 56">
+  <rect x="9" y="3" width="30" height="50" rx="2" fill="#fffaf0" stroke="#2b2620" stroke-width="2.4"/>
+  <line x1="15" y1="3" x2="15" y2="53" stroke="#b7a888" stroke-width="1.6"/>
+  <text x="27" y="32" text-anchor="middle" fill="#2b2620" font-family="'Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP',serif" font-size="20" font-weight="700">ち</text>
+  <rect x="9" y="40" width="30" height="7" fill="#b3402a"/>
+</svg>

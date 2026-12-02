@@ -5,7 +5,7 @@ import { markdown, readCatalog } from './catalog-loader.mjs';
 
 const output = 'public';
 const manifest = '.site-build.json';
-const generatedPath = /^(?:index\.html|about\.html|assets\/(?:style\.css|reader\.js)|[a-z0-9-]+\/(?:index\.html|s\d+\/ep\d+\.html|images\/.+\.(?:jpe?g|png|webp)))$/i;
+const generatedPath = /^(?:index\.html|about\.html|assets\/(?:style\.css|reader\.js|favicon\.svg)|[a-z0-9-]+\/(?:index\.html|s\d+\/ep\d+\.html|images\/.+\.(?:jpe?g|png|webp)))$/i;
 
 export default function (config) {
   let catalog;
@@ -23,7 +23,7 @@ export default function (config) {
 
   config.on('eleventy.after', async ({ results, outputMode }) => {
     if (outputMode !== 'fs') return;
-    const current = new Set(['assets/style.css', 'assets/reader.js']);
+    const current = new Set(['assets/style.css', 'assets/reader.js', 'assets/favicon.svg']);
     for (const result of results) {
       if (result.outputPath) current.add(path.relative(output, result.outputPath).split(path.sep).join('/'));
     }
