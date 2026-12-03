@@ -116,10 +116,19 @@ async function readWork(root, slug, copies) {
       if (!chapter.isFile() || !episodeMatch) fail(file, '各話は ep01.md、ep02.md の形式で配置してください。');
       const episodeNumber = numberOf(episodeMatch[1], file);
       const { metadata: front, body: text } = await readManuscript(file);
-      const image = stringField(front, 'illustration', file);
-      const alt = stringField(front, 'illustrationAlt', file, Boolean(image));
+      const episodeTitle = stringField(front, 'title', file) ?? '第' + episodeNumber + '話';
+      let image = stringField(front, 'illustration', file);
+      let alt = stringField(front, 'illustrationAlt', file, Boolean(image));
+      if (!image) {
+        // フロントマターで指定がなければ、命名規則（images/s02-ep01.webp など）に合う画像を自動で挿絵にします。
+        const base = 'images/' + entry.name + '-' + chapter.name.replace(/\.md$/, '');
+        image = ['webp', 'jpg', 'jpeg', 'png', 'WEBP', 'JPG', 'JPEG', 'PNG']
+          .map(extension => base + '.' + extension)
+          .find(candidate => files.has(candidate));
+        if (image && alt === undefined) alt = '「' + episodeTitle + '」の挿絵';
+      }
       episodes.push({
-        number: episodeNumber, seasonNumber: number, title: stringField(front, 'title', file) ?? '第' + episodeNumber + '話',
+        number: episodeNumber, seasonNumber: number, title: episodeTitle,
         url: work.url + entry.name + '/' + chapter.name.replace(/\.md$/, '.html'),
         illustration: resolveImage(image, alt, file, workFolder, slug, files, copies),
         body: markdown.render(text), workTitle: work.title, workUrl: work.url,
