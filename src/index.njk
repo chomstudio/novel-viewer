@@ -3,10 +3,20 @@ layout: layout.njk
 ---
 {% from "components.njk" import statusBadge, counts %}
 <section class="hero">
-  <h1 class="hero-title">物語は、何度でも<span class="hero-accent">新しくなれる</span>。</h1>
-  <p class="hero-lead">ちょむ文庫は、「ちょむ」が制作した連載小説が集まる小さな文庫です。シーズンを重ねて育っていく物語をどうぞ。</p>
+  <h1 class="hero-title">
+    物語は、何度でも<span class="hero-accent">新しくなれる</span>。
+  </h1>
+  <p class="hero-lead">
+    ちょむ文庫は、「ちょむ」が制作した連載小説が集まる小さな文庫です。<br>
+    <a href="about.html">「シーズン」</a>を重ねて育っていく物語をお楽しみください。
+  </p>
 </section>
-<div class="section-heading"><h2><i class="fa-solid fa-book-open" aria-hidden="true"></i>作品一覧</h2><p class="section-count">全{{ works | length }}作品</p></div>
+<div class="section-heading">
+  <h2>
+    <i class="fa-solid fa-book-open" aria-hidden="true"></i>作品一覧
+  </h2>
+  <p class="section-count">全{{ works | length }}作品</p>
+</div>
 {% if works.length %}
 <div class="catalog-grid">
   {% for work in works %}
