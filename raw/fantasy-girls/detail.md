@@ -1,7 +1,7 @@
 ---
 title: ファンタジーガールズ
 provisional: true
-status: completed
+status: serializing
 order: 1
 cover: images/cover.webp
 coverAlt: 「ファンタジーガールズ」の表紙イラスト。微笑む羊神官アリエッタ
