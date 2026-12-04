@@ -5,13 +5,14 @@ import { markdown, readCatalog } from './catalog-loader.mjs';
 
 const output = 'public';
 const manifest = '.site-build.json';
-const generatedPath = /^(?:index\.html|about\.html|assets\/(?:style\.css|reader\.js|favicon\.svg)|[a-z0-9-]+\/(?:index\.html|s\d+\/ep\d+\.html|images\/.+\.(?:jpe?g|png|webp)))$/i;
+const generatedPath = /^(?:index\.html|about\.html|assets\/(?:style\.css|reader\.js|favicon\.svg|ogp\.png)|[a-z0-9-]+\/(?:index\.html|s\d+\/ep\d+\.html|images\/.+\.(?:jpe?g|png|webp)))$/i;
 
 export default function (config) {
   let catalog;
   config.addWatchTarget('./raw/');
   config.addWatchTarget('./about.md');
   config.addPassthroughCopy({ 'src/assets': 'assets' });
+  config.addFilter('plainText', (html) => String(html ?? '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().slice(0, 120));
   config.addPlugin(HtmlBasePlugin);
 
   config.on('eleventy.before', async () => {
@@ -23,7 +24,7 @@ export default function (config) {
 
   config.on('eleventy.after', async ({ results, outputMode }) => {
     if (outputMode !== 'fs') return;
-    const current = new Set(['assets/style.css', 'assets/reader.js', 'assets/favicon.svg']);
+    const current = new Set(['assets/style.css', 'assets/reader.js', 'assets/favicon.svg', 'assets/ogp.png']);
     for (const result of results) {
       if (result.outputPath) current.add(path.relative(output, result.outputPath).split(path.sep).join('/'));
     }

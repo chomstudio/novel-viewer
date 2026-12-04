@@ -5,6 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if title %}{{ title }} | {% endif %}ちょむ文庫</title>
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  {% set ogTitle = (title ~ " | " if title) ~ "ちょむ文庫" %}
+  {% set ogDesc = description or "物語は、何度でも新しくなれる。ちょむ文庫は、「ちょむ」が制作した連載小説が集まる小さな文庫です。" %}
+  <meta name="description" content="{{ ogDesc }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ちょむ文庫">
+  <meta property="og:title" content="{{ ogTitle }}">
+  <meta property="og:description" content="{{ ogDesc }}">
+  <meta property="og:url" content="https://chomstudio.github.io/novel-viewer{{ page.url }}">
+  <meta property="og:image" content="https://chomstudio.github.io/novel-viewer/assets/ogp.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ ogTitle }}">
+  <meta name="twitter:description" content="{{ ogDesc }}">
+  <meta name="twitter:image" content="https://chomstudio.github.io/novel-viewer/assets/ogp.png">
   <script src="/assets/reader.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="/assets/style.css">
