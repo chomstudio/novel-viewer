@@ -8,6 +8,7 @@ layout: layout.njk
 mainClass: reader
 eleventyComputed:
   title: "{{ episode.title }}"
+  description: "{{ episode.workTitle }} {{ episode.title }}"
 ---
 {% from "components.njk" import episodeNav %}
 <div class="reader-top">

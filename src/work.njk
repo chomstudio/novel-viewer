@@ -7,6 +7,7 @@ permalink: "{{ work.slug }}/index.html"
 layout: layout.njk
 eleventyComputed:
   title: "{{ work.title }}"
+  description: "{{ work.description | plainText }}"
 ---
 {% from "components.njk" import statusBadge, counts, episodeRows %}
 <p class="crumb"><a href="/"><i class="fa-solid fa-book-open" aria-hidden="true"></i>作品一覧</a></p>
