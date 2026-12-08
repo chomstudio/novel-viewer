@@ -117,6 +117,9 @@ async function readWork(root, slug, copies) {
       const episodeNumber = numberOf(episodeMatch[1], file);
       const { metadata: front, body: text } = await readManuscript(file);
       const episodeTitle = stringField(front, 'title', file) ?? '第' + episodeNumber + '話';
+      if (Object.hasOwn(front, 'reviewed') && typeof front.reviewed !== 'boolean') {
+        fail(file, 'reviewed は true または false を指定してください。');
+      }
       let image = stringField(front, 'illustration', file);
       let alt = stringField(front, 'illustrationAlt', file, Boolean(image));
       if (!image) {
@@ -129,6 +132,7 @@ async function readWork(root, slug, copies) {
       }
       episodes.push({
         number: episodeNumber, seasonNumber: number, title: episodeTitle,
+        reviewed: Object.hasOwn(front, 'reviewed') ? front.reviewed : undefined,
         url: work.url + entry.name + '/' + chapter.name.replace(/\.md$/, '.html'),
         illustration: resolveImage(image, alt, file, workFolder, slug, files, copies),
         body: markdown.render(text), workTitle: work.title, workUrl: work.url,

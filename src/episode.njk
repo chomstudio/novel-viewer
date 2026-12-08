@@ -10,7 +10,7 @@ eleventyComputed:
   title: "{{ episode.title }}"
   description: "{{ episode.workTitle }} {{ episode.title }}"
 ---
-{% from "components.njk" import episodeNav %}
+{% from "components.njk" import episodeNav, reviewBadge %}
 <div class="reader-top">
   <p class="crumb"><a href="{{ episode.workUrl }}"><i class="fa-solid fa-book-open" aria-hidden="true"></i>{{ episode.workTitle }}</a></p>
   {% include "reader-settings.njk" %}
@@ -20,6 +20,7 @@ eleventyComputed:
   <div class="episode-heading">
     <p class="meta">シーズン{{ episode.seasonNumber }} · 第{{ episode.number }}話</p>
     <h1>{{ episode.title }}</h1>
+    {{ reviewBadge(episode) }}
   </div>
   <div class="prose">
     {% if episode.illustration %}

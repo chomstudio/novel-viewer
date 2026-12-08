@@ -6,9 +6,13 @@
 <p class="meta"><i class="fa-solid fa-list" aria-hidden="true"></i>公開{{ work.episodeCount }}話 · {{ work.seasons | length }}シーズン</p>
 {% endmacro %}
 
+{% macro reviewBadge(episode) %}
+{% if episode.reviewed !== undefined %}<span class="review-badge" data-reviewed="{{ 'true' if episode.reviewed else 'false' }}">{{ '人間レビュー済み' if episode.reviewed else '人間レビュー前' }}</span>{% endif %}
+{% endmacro %}
+
 {% macro episodeRows(season) %}
 {% for episode in season.episodes %}
-<div class="row"><span>第{{ episode.number }}話</span><a href="{{ episode.url }}">{{ episode.title }}</a><i class="fa-solid fa-chevron-right row-arrow" aria-hidden="true"></i></div>
+<div class="row"><span>第{{ episode.number }}話</span><a href="{{ episode.url }}">{{ episode.title }}</a>{{ reviewBadge(episode) }}<i class="fa-solid fa-chevron-right row-arrow" aria-hidden="true"></i></div>
 {% endfor %}
 {% endmacro %}
 

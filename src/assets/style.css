@@ -314,6 +314,36 @@ p {
    --tag-border: light-dark(#b3402a, #e07f5f)
 }
 
+/* 人間レビュー状態の小バッジ（話ページ見出しと目次行に表示） */
+.review-badge {
+   display: inline-flex;
+   align-items: center;
+   padding: .05rem .45rem;
+   font-size: .72rem;
+   font-family: var(--serif);
+   font-weight: 700;
+   letter-spacing: .08em;
+   border: 1px solid;
+   border-radius: 999px;
+   white-space: nowrap
+}
+
+.review-badge[data-reviewed=true] {
+   color: light-dark(#8a2f1d, #f0b09a);
+   border-color: light-dark(#b3402a, #9c6248);
+   background: light-dark(#b3402a14, #b3402a26)
+}
+
+.review-badge[data-reviewed=false] {
+   color: light-dark(#5c6670, #a7b0b8);
+   border-color: light-dark(#9aa4ad, #727e89);
+   background: transparent
+}
+
+.episode-heading .review-badge {
+   margin-top: .7rem
+}
+
 /* 作品カード */
 .catalog-grid {
    display: block
