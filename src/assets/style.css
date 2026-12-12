@@ -754,6 +754,13 @@ p {
    margin: 2rem auto 0
 }
 
+.prose hr {
+   border-style: dotted none none none;
+   border-width: 4px;
+   margin: 2em 0 2em 0;
+   border-color: var(--line);
+}
+
 /* 本文下部の固定ドック（スクロール位置メーター付き） */
 .reader-dock {
    position: fixed;
