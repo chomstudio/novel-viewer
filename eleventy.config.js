@@ -1,7 +1,7 @@
 import { mkdir, copyFile, readFile, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { HtmlBasePlugin } from '@11ty/eleventy';
-import { markdown, readCatalog } from './catalog-loader.mjs';
+import { readCatalog } from './catalog-loader.mjs';
 
 const output = 'public';
 const manifest = '.site-build.json';
@@ -10,7 +10,6 @@ const generatedPath = /^(?:index\.html|about\.html|assets\/(?:style\.css|reader\
 export default function (config) {
   let catalog;
   config.addWatchTarget('./raw/');
-  config.addWatchTarget('./about.md');
   config.addPassthroughCopy({ 'src/assets': 'assets' });
   config.addFilter('plainText', (html) => String(html ?? '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().slice(0, 120));
   config.addPlugin(HtmlBasePlugin);
@@ -20,7 +19,6 @@ export default function (config) {
   });
   config.addGlobalData('works', () => catalog.works);
   config.addGlobalData('episodes', () => catalog.episodes);
-  config.addGlobalData('aboutBody', async () => markdown.render(await readFile('about.md', 'utf8')));
 
   config.on('eleventy.after', async ({ results, outputMode }) => {
     if (outputMode !== 'fs') return;
